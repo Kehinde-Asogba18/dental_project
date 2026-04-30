@@ -81,9 +81,38 @@ const router = express.Router();
 
 
 
-router.post("/create-appointment",Authmiddleware,authorizeRoles("admin", "receptionist"), createAppointment);
-router.get("/my-appointments",Authmiddleware,authorizeRoles("dentist"), getMyAppointments);
-router.get("/get-single-appointment/:appointment_id",Authmiddleware,authorizeRoles("dentist"), getSingleAppointment);
-router.put("/update-appointment-status/:appointment_id",Authmiddleware,authorizeRoles("admin", "receptionist"), updateAppointmentStatus);
+// router.post("/create-appointment",Authmiddleware,authorizeRoles("admin", "receptionist"), createAppointment);
+// router.get("/my-appointments",Authmiddleware,authorizeRoles("dentist"), getMyAppointments);
+// router.get("/get-single-appointment/:appointment_id",Authmiddleware,authorizeRoles("dentist"), getSingleAppointment);
+// router.put("/update-appointment-status/:appointment_id",Authmiddleware,authorizeRoles("admin", "receptionist"), updateAppointmentStatus);
+
+
+router.post(
+  "/",
+  Authmiddleware,
+  authorizeRoles("admin", "receptionist"),
+  createAppointment
+);
+
+router.get(
+  "/me",
+  Authmiddleware,
+  authorizeRoles("dentist"),
+  getMyAppointments
+);
+
+router.get(
+  "/:appointment_id",
+  Authmiddleware,
+  authorizeRoles("dentist"),
+  getSingleAppointment
+);
+
+router.patch(
+  "/:appointment_id/status",
+  Authmiddleware,
+  authorizeRoles("admin", "receptionist"),
+  updateAppointmentStatus
+);
 
 module.exports = router;

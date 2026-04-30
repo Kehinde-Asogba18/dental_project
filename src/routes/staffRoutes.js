@@ -90,9 +90,37 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
  */
 
 
-router.post("/create-staff",Authmiddleware,authorizeRoles("admin"), createStaff); // You can create a separate controller function for staff if needed
-router.get("/getallstaff",Authmiddleware,authorizeRoles("admin"), getAllStaff); // You can create a separate controller function for staff if needed
-router.get("/getsinglestaff/:user_id",Authmiddleware,authorizeRoles("admin"), getStaffById);
-router.delete("/deletestaff/:user_id",Authmiddleware,authorizeRoles("admin"), deleteStaff);
+// router.post("/create-staff",Authmiddleware,authorizeRoles("admin"), createStaff); // You can create a separate controller function for staff if needed
+// router.get("/getallstaff",Authmiddleware,authorizeRoles("admin"), getAllStaff); // You can create a separate controller function for staff if needed
+// router.get("/getsinglestaff/:user_id",Authmiddleware,authorizeRoles("admin"), getStaffById);
+// router.delete("/deletestaff/:user_id",Authmiddleware,authorizeRoles("admin"), deleteStaff);
+
+router.post(
+  "/",
+  Authmiddleware,
+  authorizeRoles("admin"),
+  createStaff // handles admin, dentist, receptionist via role
+);
+
+router.get(
+  "/",
+  Authmiddleware,
+  authorizeRoles("admin"),
+  getAllStaff
+);
+
+router.get(
+  "/:user_id",
+  Authmiddleware,
+  authorizeRoles("admin"),
+  getStaffById
+);
+
+router.delete(
+  "/:user_id",
+  Authmiddleware,
+  authorizeRoles("admin"),
+  deleteStaff
+);
 
 module.exports = router;

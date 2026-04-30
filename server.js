@@ -7,8 +7,8 @@ const { sequelize } = db
 const swaggerUi = require("swagger-ui-express");
 const swaggerJsdoc = require("swagger-jsdoc");
 
-const userRoutes = require("./src/routes/userRoutes");
-const adminRoutes = require("./src/routes/adminRoutes");
+const authRoutes = require("./src/routes/authRoutes");
+const dashboardRoutes = require("./src/routes/dashboardRoutes");
 const patientRoutes = require("./src/routes/patientRoutes");
 const staffRoutes = require("./src/routes/staffRoutes");
 const appointmentRoutes = require("./src/routes/appointmentRoutes");
@@ -160,8 +160,14 @@ sequelize
 
 
 
-app.use("/users", userRoutes);
-app.use("/admin", adminRoutes);
-app.use("/patient", patientRoutes);
-app.use("/staff", staffRoutes);
-app.use("/appointment", appointmentRoutes);
+// app.use("/users", userRoutes);
+// app.use("/api/v1/dashboard", dashboardRoutes);
+// app.use("/patient", patientRoutes);
+// app.use("/staff", staffRoutes);
+// app.use("/appointment", appointmentRoutes);
+
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/staff", staffRoutes);        // admin + staff merged
+app.use("/api/v1/patients", patientRoutes);
+app.use("/api/v1/appointments", appointmentRoutes);
+app.use("/api/v1/dashboard", dashboardRoutes);

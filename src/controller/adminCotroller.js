@@ -204,7 +204,7 @@ const getDashboardStats = async (req, res) => {
 
 const getAllStaff = async (req, res) => {
   try {
-    const allStaff = await user.findAll({
+    const allStaff = await User.findAll({
       where: {
         role: {
           [Op.in]: ["dentist", "receptionist"]
@@ -257,7 +257,7 @@ const getStaffById = async (req, res) => {
 const deleteStaff = async (req, res) => {
   const { user_id } = req.params;
   try {
-    const staffToDelete = await user.findOne({ where: { user_id } });
+    const staffToDelete = await User.findOne({ where: { user_id } });
 
     if (!staffToDelete) {
       return res.status(404).json({
@@ -278,9 +278,9 @@ const deleteStaff = async (req, res) => {
     }
 
     if (staffToDelete.role === "receptionist") {
-      await receptionist.destroy({ where: { user_id } });
+      await Receptionist.destroy({ where: { user_id } });
     }
-    await user.destroy({ where: { user_id } });
+    await User.destroy({ where: { user_id } });
     res.status(200).json({
       status: true,
       message: "Staff deleted successfully",
