@@ -12,7 +12,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /create-appointment:
+ * /appointment:
  *   post:
  *     summary: Create appointment
  *     tags: [Appointments]
@@ -37,7 +37,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /my-appointments:
+ * /me:
  *   get:
  *     summary: Dentist appointments
  *     tags: [Appointments]
@@ -47,7 +47,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /get-single-appointment/{appointment_id}:
+ * /appointment/{appointment_id}:
  *   get:
  *     summary: Get appointment
  *     tags: [Appointments]
@@ -65,7 +65,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /update-appointment-status/{appointment_id}:
+ * /appointment/{appointment_id}:
  *   put:
  *     summary: Update appointment status
  *     tags: [Appointments]

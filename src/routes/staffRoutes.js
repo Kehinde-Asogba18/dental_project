@@ -11,7 +11,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /create-staff:
+ * /staff:
  *   post:
  *     summary: Create staff
  *     tags: [Staff]
@@ -45,7 +45,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /getallstaff:
+ * /staff:
  *   get:
  *     summary: Get all staff
  *     tags: [Staff]
@@ -57,7 +57,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /getsinglestaff/{user_id}:
+ * /staff/{user_id}:
  *   get:
  *     summary: Get single staff
  *     tags: [Staff]
@@ -75,7 +75,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /deletestaff/{user_id}:
+ * /staff/{user_id}:
  *   delete:
  *     summary: Delete staff
  *     tags: [Staff]

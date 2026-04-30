@@ -17,7 +17,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /register_patient:
+ * /patient:
  *   post:
  *     summary: Create patient
  *     tags: [Patients]
@@ -48,7 +48,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /getSinglePatient/{patient_id}:
+ * /patient/{patient_id}:
  *   get:
  *     summary: Get patient
  *     tags: [Patients]
@@ -66,7 +66,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /updatePatient/{patient_id}:
+ * /patient/{patient_id}:
  *   put:
  *     summary: Update patient
  *     tags: [Patients]
@@ -96,7 +96,7 @@ const { authorizeRoles, Authmiddleware } = require("../middleware/auth");
 
 /**
  * @swagger
- * /deletePatient/{patient_id}:
+ * /patient/{patient_id}:
  *   delete:
  *     summary: Delete patient
  *     tags: [Patients]

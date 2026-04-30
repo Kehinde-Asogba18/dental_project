@@ -40,7 +40,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /start-forget-password:
+ * /forget-password:
  *   patch:
  *     summary: Start forgot password
  *     tags: [Auth]
@@ -52,7 +52,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /complete-forget-password/{email}/{otp_code}:
+ * /forget-password/{email}/{otp_code}:
  *   put:
  *     summary: Complete forgot password
  *     tags: [Auth]
